@@ -186,9 +186,27 @@
 
 ---
 
-## Part II: Production Control, Mutation & Kill-Switch Manual
+## Part II: Production Control, Mutation & Kill-Switch Manual (22 Guards)
 
-1. **Activation Environment Variables:** Export `EXPECTED_ACCOUNT_ID="<12-digit-AWS-Account-ID>"` and configure target OU IDs, Home Region, or Log Archive S3 bucket ARNs before execution.
-2. **Policy Tightening vs. Relaxation:** Edit `LEAST_PRIVILEGE_POLICY` or inline SCP/RCP/WAF/KMS dictionaries inside each module to tighten or scope exceptions via resource tags.
-3. **Live Execution Trigger:** Invoke the primary guard function in each `.py` module with authenticated `boto3` clients after passing `verify_account_lock()`.
-4. **Emergency Kill-Switch & Teardown:** Execute `cleanup_resources(...)` on any deployed module to detach policies, disable detectors/aggregators, and roll back resources in reverse order.
+* **1. `code_01_org_ou_alternate_contacts_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(security_email)`, then call `enforce_sra_ous_and_contacts()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **2. `code_02_scp_region_deny_rcp_perimeter_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(target_ou_id, allowed_regions)`, then call `deploy_dual_guardrails()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **3. `code_03_declaratory_vpc_central_root_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(root_target_id)`, then call `enforce_declaratory_and_central_root()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **4. `code_04_control_tower_landing_zone_auditor.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(defaults)`, then call `audit_landing_zone_and_extensions()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **5. `code_05_iam_identity_center_delegated_mfa_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(shared_services_account_id)`, then call `configure_identity_center_delegation()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **6. `code_06_iam_access_analyzer_zelkova_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(candidate_policy)`, then call `enforce_access_analyzers_and_policy_check()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **7. `code_07_permission_boundaries_zero_iam_users_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(defaults)`, then call `enforce_boundary_and_audit_iam_users()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **8. `code_08_multi_region_cloudtrail_org_trail_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(log_bucket, kms_key_arn)`, then call `deploy_org_cloudtrail()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **9. `code_09_log_archive_immutable_s3_worm_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(bucket_name, org_id)`, then call `create_immutable_log_vault()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **10. `code_10_cloudwatch_omni_security_lake_ocsf_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(region, kms_arn)`, then call `deploy_security_lake_and_unified_logs()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **11. `code_11_security_hub_cspm_cross_region_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(home_region)`, then call `deploy_security_hub_cspm()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **12. `code_12_guardduty_5_shields_extended_threat_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(region)`, then call `deploy_guardduty_shields()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **13. `code_13_aws_config_aggregator_conformance_pack_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(region, delivery_bucket)`, then call `deploy_config_aggregator_and_pack()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **14. `code_14_macie_s3_pii_scanner_artifact_role_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(region)`, then call `deploy_macie_and_artifact_auditor()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **15. `code_15_inspection_vpc_network_firewall_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(vpc_id, subnet_id, region)`, then call `deploy_inspection_network_firewall()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **16. `code_16_firewall_manager_network_security_manager_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(region)`, then call `deploy_global_waf_baseline_policy()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **17. `code_17_edge_security_cloudfront_waf_dns_firewall_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(region)`, then call `deploy_edge_oac_and_dns_firewall()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **18. `code_18_zero_trust_verified_access_vpc_lattice_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(region)`, then call `deploy_zero_trust_service_network()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **19. `code_19_ec2_imdsv2_default_ebs_nitro_enclaves_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(region)`, then call `harden_ec2_compute_baseline()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **20. `code_20_kms_multi_region_private_ca_pq_secrets_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(region)`, then call `deploy_mrk_kms_and_secret_vault()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **21. `code_21_inspector_code_ecr_ssm_session_manager_guard.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(region)`, then call `deploy_inspector_and_ssm_session_guard()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
+* **22. `code_22_security_incident_response_eventbridge_containment.py`:** Set `EXPECTED_ACCOUNT_ID` & parameters `(lambda_arn, region)`, then call `deploy_incident_containment_bus()`. Run `cleanup_resources()` to roll back and delete resources in reverse order.
