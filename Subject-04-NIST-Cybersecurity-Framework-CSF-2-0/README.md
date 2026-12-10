@@ -124,6 +124,124 @@
 - **Q1 (Drift/Spoofing):** What stops cross-account execution? **A:** `verify_account_lock()` compares `sts:GetCallerIdentity` against `EXPECTED_ACCOUNT_ID` and raises `PermissionError`.
 - **Q2 (Rollback):** How do we revert safely? **A:** Call `cleanup_resources()` for reverse-order teardown.
 
-## Part II: Production Control & Kill-Switch Manual
-- **Trigger:** Export `EXPECTED_ACCOUNT_ID` and run the primary guard function in each `.py` module.
-- **Emergency Kill-Switch:** Execute `cleanup_resources()` per script or revoke the IAM execution role.
+## Part II: Production Control, Mutation & Kill-Switch Manual (All 20 Guards)
+
+### [`code_01_csf_govern_scp_policy_guard.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_01_csf_govern_scp_policy_guard.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 3]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_01_csf_govern_scp_policy_guard.py`.
+- **3. Live Run & Check:** Execute `enforce_csf_govern_scp()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_01_csf_govern_scp_policy_guard.py` or detach/revoke the IAM execution role immediately.
+
+### [`code_02_csf_govern_identity_center_audit.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_02_csf_govern_identity_center_audit.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 3]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_02_csf_govern_identity_center_audit.py`.
+- **3. Live Run & Check:** Execute `audit_identity_center_governance()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_02_csf_govern_identity_center_audit.py` or detach/revoke the IAM execution role immediately.
+
+### [`code_03_csf_govern_config_conformance_guard.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_03_csf_govern_config_conformance_guard.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 3]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_03_csf_govern_config_conformance_guard.py`.
+- **3. Live Run & Check:** Execute `deploy_csf_conformance_pack()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_03_csf_govern_config_conformance_guard.py` or detach/revoke the IAM execution role immediately.
+
+### [`code_04_csf_govern_audit_manager_evidence.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_04_csf_govern_audit_manager_evidence.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 3]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_04_csf_govern_audit_manager_evidence.py`.
+- **3. Live Run & Check:** Execute `ensure_csf_audit_assessment()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_04_csf_govern_audit_manager_evidence.py` or detach/revoke the IAM execution role immediately.
+
+### [`code_05_csf_identify_resource_explorer_inventory.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_05_csf_identify_resource_explorer_inventory.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 3]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_05_csf_identify_resource_explorer_inventory.py`.
+- **3. Live Run & Check:** Execute `ensure_resource_explorer_index()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_05_csf_identify_resource_explorer_inventory.py` or detach/revoke the IAM execution role immediately.
+
+### [`code_06_csf_identify_macie_s3_discovery.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_06_csf_identify_macie_s3_discovery.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 3]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_06_csf_identify_macie_s3_discovery.py`.
+- **3. Live Run & Check:** Execute `enable_csf_macie_discovery()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_06_csf_identify_macie_s3_discovery.py` or detach/revoke the IAM execution role immediately.
+
+### [`code_07_csf_identify_inspector_vuln_scan.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_07_csf_identify_inspector_vuln_scan.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 4]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_07_csf_identify_inspector_vuln_scan.py`.
+- **3. Live Run & Check:** Execute `enforce_inspector_scanning()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_07_csf_identify_inspector_vuln_scan.py` or detach/revoke the IAM execution role immediately.
+
+### [`code_08_csf_identify_ssm_inventory_sync.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_08_csf_identify_ssm_inventory_sync.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 3, 4]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_08_csf_identify_ssm_inventory_sync.py`.
+- **3. Live Run & Check:** Execute `ensure_ssm_inventory_association()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_08_csf_identify_ssm_inventory_sync.py` or detach/revoke the IAM execution role immediately.
+
+### [`code_09_csf_protect_kms_pqc_key_guard.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_09_csf_protect_kms_pqc_key_guard.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 4]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_09_csf_protect_kms_pqc_key_guard.py`.
+- **3. Live Run & Check:** Execute `create_csf_pqc_ready_kms_key()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_09_csf_protect_kms_pqc_key_guard.py` or detach/revoke the IAM execution role immediately.
+
+### [`code_10_csf_protect_s3_durability_encryption.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_10_csf_protect_s3_durability_encryption.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 4]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_10_csf_protect_s3_durability_encryption.py`.
+- **3. Live Run & Check:** Execute `harden_s3_csf_protection()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_10_csf_protect_s3_durability_encryption.py` or detach/revoke the IAM execution role immediately.
+
+### [`code_11_csf_protect_network_firewall_guard.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_11_csf_protect_network_firewall_guard.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 4]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_11_csf_protect_network_firewall_guard.py`.
+- **3. Live Run & Check:** Execute `enforce_csf_guard()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_11_csf_protect_network_firewall_guard.py` or detach/revoke the IAM execution role immediately.
+
+### [`code_12_csf_protect_dns_firewall_domain_guard.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_12_csf_protect_dns_firewall_domain_guard.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 4]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_12_csf_protect_dns_firewall_domain_guard.py`.
+- **3. Live Run & Check:** Execute `enforce_dns_firewall_blocklist()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_12_csf_protect_dns_firewall_domain_guard.py` or detach/revoke the IAM execution role immediately.
+
+### [`code_13_csf_detect_guardduty_monitoring.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_13_csf_detect_guardduty_monitoring.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 4]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_13_csf_detect_guardduty_monitoring.py`.
+- **3. Live Run & Check:** Execute `enforce_guardduty_detector()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_13_csf_detect_guardduty_monitoring.py` or detach/revoke the IAM execution role immediately.
+
+### [`code_14_csf_detect_security_lake_ocsf.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_14_csf_detect_security_lake_ocsf.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 3, 4]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_14_csf_detect_security_lake_ocsf.py`.
+- **3. Live Run & Check:** Execute `ensure_security_lake_ocsf()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_14_csf_detect_security_lake_ocsf.py` or detach/revoke the IAM execution role immediately.
+
+### [`code_15_csf_detect_detective_graph_guard.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_15_csf_detect_detective_graph_guard.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 4]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_15_csf_detect_detective_graph_guard.py`.
+- **3. Live Run & Check:** Execute `ensure_detective_behavior_graph()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_15_csf_detect_detective_graph_guard.py` or detach/revoke the IAM execution role immediately.
+
+### [`code_16_csf_respond_incident_response_ai_agent.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_16_csf_respond_incident_response_ai_agent.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 4]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_16_csf_respond_incident_response_ai_agent.py`.
+- **3. Live Run & Check:** Execute `ensure_security_ir_membership()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_16_csf_respond_incident_response_ai_agent.py` or detach/revoke the IAM execution role immediately.
+
+### [`code_17_csf_respond_forensic_ebs_snapshot.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_17_csf_respond_forensic_ebs_snapshot.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 4]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_17_csf_respond_forensic_ebs_snapshot.py`.
+- **3. Live Run & Check:** Execute `capture_forensic_volume_snapshot()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_17_csf_respond_forensic_ebs_snapshot.py` or detach/revoke the IAM execution role immediately.
+
+### [`code_18_csf_respond_eventbridge_sns_alert.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_18_csf_respond_eventbridge_sns_alert.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 4]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_18_csf_respond_eventbridge_sns_alert.py`.
+- **3. Live Run & Check:** Execute `deploy_csf_incident_alert_bus()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_18_csf_respond_eventbridge_sns_alert.py` or detach/revoke the IAM execution role immediately.
+
+### [`code_19_csf_recover_backup_vault_lock.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_19_csf_recover_backup_vault_lock.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 4]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_19_csf_recover_backup_vault_lock.py`.
+- **3. Live Run & Check:** Execute `enforce_immutable_backup_vault()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_19_csf_recover_backup_vault_lock.py` or detach/revoke the IAM execution role immediately.
+
+### [`code_20_csf_recover_drs_resilience_guard.py`](https://github.com/md-shafiq-cloud-architect/Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security/blob/main/Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/code_20_csf_recover_drs_resilience_guard.py) — Control & Kill-Switch
+- **1. Activation Input:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and `AWS_DEFAULT_REGION` | **Source:** `Notes [1, 2, 4]`
+- **2. Strict vs. Relaxed Tuning:** Edit `LEAST_PRIVILEGE_POLICY` scope, retention days, or finding frequency inside `code_20_csf_recover_drs_resilience_guard.py`.
+- **3. Live Run & Check:** Execute `enforce_csf_guard()` after `verify_account_lock()` passes.
+- **4. Emergency Kill-Switch:** Run `cleanup_resources()` in `code_20_csf_recover_drs_resilience_guard.py` or detach/revoke the IAM execution role immediately.
