@@ -87,3 +87,48 @@
 * **Threat Blocked & Architecture:** Attaches an AWS Organizations `AISERVICES_OPT_OUT_POLICY` at the Root level so AWS Config content is never used for AI model training or service improvement.
 * **Trade-offs:** Locks opt-out across all child OUs and accounts (`@@operators_allowed_for_child_policies: [@@none]`).
 * **Async Q&A:** *Q: What happens to historical content when `AISERVICES_OPT_OUT_POLICY` is enabled?* **A:** Any previously stored content is deleted and future collection is blocked. *Q: Which other security services honor this policy?* **A:** GuardDuty, Security Lake, and Security Hub.
+
+### `code_15_s3_kms_delivery_channel_guard.py`
+* **Linked Notes:** `Subject-06 -> Notes [19, 20, 21]`
+* **Threat Blocked & Architecture:** Hardens S3 delivery bucket policy with `AWS:SourceAccount` and `bucket-owner-full-control` to block Confused Deputy attacks.
+* **Trade-offs:** Missing `s3:ListBucket` logs `AccessDenied` on `HeadBucket` checks even when delivery succeeds.
+* **Async Q&A:** *Q: Why use `AWS:SourceAccount`?* **A:** Stops external AWS accounts from writing to your Config bucket. *Q: Required KMS actions?* **A:** `kms:Decrypt`, `kms:GenerateDataKey`.
+
+### `code_16_third_party_multicloud_connector.py`
+* **Linked Notes:** `Subject-06 -> Notes [20]`
+* **Threat Blocked & Architecture:** Verifies `AWSServiceRoleForConfigThirdParty` (`sts:GetWebIdentityToken`) and deploys keyless Azure/GCP `PutConnector` integrations.
+* **Trade-offs:** Role deletion requires removing all third-party connectors and recorders first.
+* **Async Q&A:** *Q: How does keyless federation work?* **A:** Uses `sts:GetWebIdentityToken` for Azure OIDC and GCP WIF. *Q: Which API creates it?* **A:** `PutConnector`.
+
+### `code_17_global_iam_single_region_guard.py`
+* **Linked Notes:** `Subject-06 -> Notes [1, 20, 21]`
+* **Threat Blocked & Architecture:** Restricts `includeGlobalResourceTypes` strictly to `HOME_REGION` to eliminate duplicate recording costs and throttling.
+* **Trade-offs:** Secondary regions do not record global IAM items locally.
+* **Async Q&A:** *Q: Why single-region for global IAM?* **A:** Global IAM replicates identically across regions, multiplying Config costs. *Q: Guard condition?* **A:** `ACTIVE_REGION == HOME_REGION`.
+
+### `code_18_cross_account_sqs_sns_monitor.py`
+* **Linked Notes:** `Subject-06 -> Notes [22]`
+* **Threat Blocked & Architecture:** Subscribes a same-region SQS queue to multi-account Config SNS topics with a single-queue `aws:SourceArn` policy.
+* **Trade-offs:** SNS topic and SQS queue must be in the exact same AWS Region.
+* **Async Q&A:** *Q: Can one SQS policy cover multiple queues?* **A:** No, one policy per queue. *Q: Why `aws:SourceArn`?* **A:** Locks queue access strictly to your Config SNS topic.
+
+### `code_19_eventbridge_config_remediator.py`
+* **Linked Notes:** `Subject-06 -> Notes [22, 23]`
+* **Threat Blocked & Architecture:** Routes `aws.config` `ComplianceChangeNotification` (`NON_COMPLIANT`) events via EventBridge to automated remediation pipelines.
+* **Trade-offs:** Resource types disabled in Config Recorder never emit EventBridge events.
+* **Async Q&A:** *Q: Mandatory prerequisite?* **A:** Target resource type must be actively recorded. *Q: Teardown order?* **A:** `remove_targets` before `delete_rule`.
+
+### `code_20_privatelink_config_endpoint.py`
+* **Linked Notes:** `Subject-06 -> Notes [23]`
+* **Threat Blocked & Architecture:** Deploys an Interface VPC Endpoint (`com.amazonaws.<region>.config`) with Private DNS and `aws:PrincipalAccount` policy.
+* **Trade-offs:** Incurs hourly per-AZ ENI and data processing charges.
+* **Async Q&A:** *Q: How does PrivateLink isolate Config?* **A:** Routes traffic over private VPC ENI IPs without public internet/NAT/VPN. *Q: Why `PrivateDnsEnabled=True`?* **A:** Zero SDK code changes.
+
+---
+
+## Part II: Production Control & Kill-Switch Manual (`code_01` to `code_20`)
+
+* `code_01` - `code_05`: `enforce_managed_s3_rule()`, `cost_safe_delete_rule()`, `deploy_guard_policy_rule()`, `evaluate_periodic_resource_quota()`, `evaluate_config_change()` — rollback via `cleanup_resources()`.
+* `code_06` - `code_10`: `evaluate_resource_proactively()`, `trigger_ondemand_reevaluation()`, `audit_slcr_and_securityhub_sync()`, `deploy_org_config_rule()`, `deploy_managed_conformance_pack()` — rollback via `cleanup_resources()`.
+* `code_11` - `code_15`: `deploy_org_conformance_pack()`, `enforce_config_delegated_admin()`, `enforce_config_aggregator()`, `enforce_ai_data_optout()`, `enforce_confused_deputy_bucket_policy()` — rollback via `cleanup_resources()`.
+* `code_16` - `code_20`: `enforce_third_party_config_connector()`, `enforce_single_region_global_iam()`, `deploy_sqs_config_listener()`, `deploy_config_eventbridge_router()`, `enforce_config_privatelink()` — rollback via `cleanup_resources()`.
