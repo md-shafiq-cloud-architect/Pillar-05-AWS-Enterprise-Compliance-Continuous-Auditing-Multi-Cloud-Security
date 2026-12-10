@@ -151,3 +151,27 @@
 - **Primary Guard Function:** `enforce_csf_guard()` | **Rollback:** `cleanup_resources()` | **Account Gate:** `verify_account_lock()`
 - **Linked Source Notes:** `Notes [1, 2, 4]` | **Search Keywords:** `NIST CSF 2.0, RC.RP, AWS DRS, Pilot Light, Resilience Hub, RTO RPO Recovery`
 - **Detailed Breakdown:** Enforces NIST CSF 2.0 `Recover (RC)` controls using least-privilege IAM policy (`2012-10-17`), idempotent AWS API validation, and strict `ClientError` handling to prevent configuration drift and cross-account spoofing.
+
+## Subject-05-AWS-Security-Hub-User-Guide (Notes `[1 - 115]`)
+| Code File | Linked Notes | Search Keywords |
+| :--- | :--- | :--- |
+| [`code_01_securityhub_unified_enable_guard.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_01_securityhub_unified_enable_guard.py) | `[1, 2, 23, 24]` | Security Hub V2, EnableSecurityHubV2, Access Analyzer |
+| [`code_02_org_delegated_admin_enforcer.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_02_org_delegated_admin_enforcer.py) | `[2, 3, 25, 27]` | Delegated Administrator, Organizations Trusted Access |
+| [`code_03_declarative_policy_guard.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_03_declarative_policy_guard.py) | `[26, 28, 34]` | Declarative Policy, SECURITYHUB_CSPM_POLICY |
+| [`code_04_cross_region_aggregator_v2.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_04_cross_region_aggregator_v2.py) | `[1, 3, 4, 31]` | Cross-Region Aggregation V2, Home Region |
+| [`code_05_standards_baseline_enforcer.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_05_standards_baseline_enforcer.py) | `[2, 31, 32, 33, 34]` | FSBP v1.0.0, CIS v5.0.0, SECURITY_CONTROL |
+| [`code_06_control_parameter_customizer.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_06_control_parameter_customizer.py) | `[84, 85]` | UpdateSecurityControl, ACM.1, CloudWatch.16, IAM.7 |
+| [`code_07_noise_reduction_control_disabler.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_07_noise_reduction_control_disabler.py) | `[80]` | Noise Reduction, Disable Redundant Global Controls |
+| [`code_08_exposure_findings_v2_triage.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_08_exposure_findings_v2_triage.py) | `[1, 8, 10]` | GetFindingsV2, OCSF v1.6, Exposure Attack Paths |
+| [`code_09_unused_access_policy_recommender.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_09_unused_access_policy_recommender.py) | `[1, 17, 18]` | 90-Day Unused Access, GenerateRecommendedPolicyV2 |
+| [`code_10_ai_inventory_shadow_ai_guard.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_10_ai_inventory_shadow_ai_guard.py) | `[9, 48]` | AI Inventory, Shadow AI, GetResourcesV2, OpenClaw |
+| [`code_11_network_scanning_v2_enforcer.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_11_network_scanning_v2_enforcer.py) | `[18]` | Network Scanning V2, SecurityHubNetworkScanExclusion |
+| [`code_12_automation_rules_v2_engine.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_12_automation_rules_v2_engine.py) | `[18, 19, 110, 111]` | Automation Rules V2, RuleOrder, Suppress Noise |
+| [`code_13_custom_insight_threat_tracker.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_13_custom_insight_threat_tracker.py) | `[108, 109, 110]` | Custom Insight, Public S3 Critical Exposure |
+| [`code_14_eventbridge_auto_remediation_router.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_14_eventbridge_auto_remediation_router.py) | `[19, 20, 111, 112]` | EventBridge, Findings Imported V2, SNS Router |
+| [`code_15_s3_kms_findings_exporter.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_15_s3_kms_findings_exporter.py) | `[20, 28, 113]` | S3 SSE-KMS Export, OCSF JSON Archive |
+| [`code_16_jira_servicenow_ticketing_v2.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_16_jira_servicenow_ticketing_v2.py) | `[1, 20, 21]` | Jira Cloud, ServiceNow ITSM V2, DRYRUN |
+| [`code_17_azure_oidc_connector_guard.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_17_azure_oidc_connector_guard.py) | `[4, 5, 89, 90, 91]` | Azure OIDC Connector, CIS Azure v4.0.0 |
+| [`code_18_gcp_wif_connector_guard.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_18_gcp_wif_connector_guard.py) | `[5, 6, 7, 91, 92, 93]` | GCP WIF Connector, CIS GCP v4.0.0 |
+| [`code_19_privatelink_vpc_endpoint_guard.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_19_privatelink_vpc_endpoint_guard.py) | `[23, 115]` | AWS PrivateLink, Interface VPC Endpoint, TLS |
+| [`code_20_cost_usage_announcements_monitor.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_20_cost_usage_announcements_monitor.py) | `[1, 21, 112, 113]` | SecurityHubAnnouncements SNS, Cost Explorer |
