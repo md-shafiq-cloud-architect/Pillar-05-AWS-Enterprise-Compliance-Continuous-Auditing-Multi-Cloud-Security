@@ -1,4 +1,4 @@
-# Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security — MASTER INDEX & ARCHITECTURE CATALOG
+# Pillar-05-AWS-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security — MASTER INDEX & ARCHITECTURE CATALOG
 
 ## 🔗 [Subject-08-Security-Guardrails-and-Observability-in-Amazon-Bedrock](./Subject-08-Security-Guardrails-and-Observability-in-Amazon-Bedrock/README.md)
 
