@@ -1,7 +1,5 @@
-# Pillar-05: Enterprise Compliance, Continuous Auditing & Multi-Cloud Security
+# Pillar-05-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security
 
-Production-hardened DevSecOps & Cloud Security Architecture vault by **MD SHAFIQUL ISLAM SHRABAN**.
+Private Enterprise Compliance & NIST CSF 2.0 Architecture Vault.
 
-## Subjects
-- **[Subject-01: AWS Security Reference Architecture (AWS SRA)](./Subject-01-AWS-Security-Reference-Architecture/README.md)** — 22 Verified Python Guards (`code_01` to `code_22`) | [View MASTER_INDEX.md](./MASTER_INDEX.md)
-- **[Subject-02: AWS Well-Architected Framework Security Pillar](./Subject-02-AWS-Well-Architected-Framework-Security-Pillar/README.md)** — 22 Verified Python Guards (`code_01` to `code_22`) | [View MASTER_INDEX.md](./MASTER_INDEX.md)
+- [Subject-04-NIST-Cybersecurity-Framework-CSF-2-0](./Subject-04-NIST-Cybersecurity-Framework-CSF-2-0/README.md) | [MASTER_INDEX](./MASTER_INDEX.md)
