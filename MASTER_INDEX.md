@@ -199,3 +199,23 @@
 | [`code_18_cross_account_sqs_sns_monitor.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_18_cross_account_sqs_sns_monitor.py) | `[22]` | Same-Region SQS-SNS Config Listener, aws:SourceArn Policy |
 | [`code_19_eventbridge_config_remediator.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_19_eventbridge_config_remediator.py) | `[22, 23]` | EventBridge aws.config ComplianceChangeNotification Router |
 | [`code_20_privatelink_config_endpoint.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_20_privatelink_config_endpoint.py) | `[23]` | AWS PrivateLink Interface VPC Endpoint, PrivateDnsEnabled |
+| Subject-07 | code_01_well_architected_lens_governance.py | Well-Architected Custom Lens & HRI Audit | Notes [1, 18, 53, 57] |
+| Subject-07 | code_02_org_multi_account_guardrails.py | Multi-Account OU Preventive SCP Guardrail | Notes [2, 3, 20] |
+| Subject-07 | code_03_root_user_zero_key_enforcer.py | Root Account Access Key & MFA Enforcement | Notes [3, 4] |
+| Subject-07 | code_04_data_perimeter_org_guard.py | S3 Identity & Resource Data Perimeter Guard | Notes [5, 23] |
+| Subject-07 | code_05_central_observability_telemetry_guard.py | Central Observability Sink & Log Retention Guard | Notes [6, 14, 15] |
+| Subject-07 | code_06_mandatory_tagging_inventory_guard.py | Mandatory Tag Attribution & Shadow IT Audit | Notes [2, 6, 7, 48] |
+| Subject-07 | code_07_immutable_backup_vault_lock.py | Ransomware-Resistant Backup Vault Lock (WORM) | Notes [7, 8, 37, 38] |
+| Subject-07 | code_08_proactive_compliance_config_guard.py | Proactive AWS Config Public S3 Rule Guard | Notes [8, 9, 20, 21] |
+| Subject-07 | code_09_tamperproof_cloudtrail_integrity_guard.py | Multi-Region CloudTrail & Log File Integrity | Notes [9, 23] |
+| Subject-07 | code_10_guardduty_securityhub_threat_guard.py | GuardDuty & Security Hub CSPM Activation | Notes [10, 21, 24] |
+| Subject-07 | code_11_kms_cmk_auto_rotation_guard.py | KMS CMK Provisioning & Annual Auto-Rotation | Notes [11, 26] |
+| Subject-07 | code_12_vpc_flow_logs_network_guard.py | VPC Flow Logs Network Traffic Visibility Guard | Notes [9, 12, 13, 24] |
+| Subject-07 | code_13_budgets_cost_anomaly_guard.py | Dynamic Monthly Cloud Budget Guardrail | Notes [11, 47, 48, 49] |
+| Subject-07 | code_14_cicd_codeconnections_release_gate.py | CI/CD CodeConnections Git Source Governance | Notes [16, 29] |
+| Subject-07 | code_15_iam_access_analyzer_least_priv_guard.py | IAM Access Analyzer External Access Guard | Notes [4, 5, 22, 23] |
+| Subject-07 | code_16_secrets_manager_rotation_guard.py | Secrets Manager 90-Day Rotation Audit Guard | Notes [5, 22] |
+| Subject-07 | code_17_ec2_imdsv2_compute_hardening.py | EC2 IMDSv2 Session-Token Hardening Guard | Notes [25] |
+| Subject-07 | code_18_s3_tls_in_transit_encryption_guard.py | S3 SecureTransport TLS In-Transit Guard | Notes [27] |
+| Subject-07 | code_19_chaos_fis_stop_condition_guard.py | Chaos Engineering FIS Stop-Condition Guard | Notes [8, 40, 41] |
+| Subject-07 | code_20_sustainability_graviton_idle_ebs_guard.py | Sustainability & FinOps Unattached EBS Audit | Notes [51, 53, 55, 56] |
