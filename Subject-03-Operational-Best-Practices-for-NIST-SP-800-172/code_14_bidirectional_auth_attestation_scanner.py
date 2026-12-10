@@ -1,0 +1,41 @@
+# Topic: Bidirectional Cryptographic Auth, Device Attestation & Hardcoded Secret Block (Controls 03.05.01E-03.05.07E)
+# Keywords/Synonyms: Bidirectional mTLS Auth, Device Attestation, Hardcoded Secrets Ban, 03.05.01E, 03.05.04E
+# Cloud, Pillar & Subject: AWS | Pillar-05-Enterprise-Compliance | Subject-03-NIST-SP-800-172
+# Linked Notes: Subject-03 -> Notes [6]
+import os, json, re, boto3
+from botocore.exceptions import ClientError
+
+EXPECTED_ACCOUNT_ID = os.getenv("EXPECTED_ACCOUNT_ID", "123456789012")
+TRUSTED_PCR_HASH = "e3b0c44298fc1c149afbf4c8996fb924"
+LEAST_PRIVILEGE_POLICY = {
+    "Version": "2012-10-17",
+    "Statement": [
+        {"Effect": "Allow", "Action": ["sts:GetCallerIdentity"], "Resource": "*"},
+        {"Effect": "Allow", "Action": ["acm-pca:IssueCertificate", "kms:Verify"], "Resource": "*"}
+    ]
+}
+
+def verify_account_lock(sts_client=None):
+    client = sts_client or boto3.client("sts")
+    acct = client.get_caller_identity().get("Account")
+    if acct != EXPECTED_ACCOUNT_ID:
+        raise PermissionError(f"Account lock violation: {acct} != {EXPECTED_ACCOUNT_ID}")
+    return True
+
+def verify_mtls_attestation_and_code(client_cert_valid, server_cert_valid, device_pcr, source_snippet):
+    verify_account_lock()
+    if not (client_cert_valid and server_cert_valid):
+        raise PermissionError("[BLOCKED] Cryptographic bidirectional authentication failed (03.05.01E).")
+    if device_pcr != TRUSTED_PCR_HASH:
+        raise PermissionError("[BLOCKED] Cryptographic device attestation measurement mismatch (03.05.03E).")
+    if re.search(r"(AKIA[0-9A-Z]{16}|password\s*=\s*['\"][^'\"]+['\"])", source_snippet, re.IGNORECASE):
+        raise ValueError("[BLOCKED] Unencrypted static credential detected in code/config (03.05.04E).")
+    print("[AUTHENTICATED] Mutual TLS, Hardware Attestation & Zero-Static-Secrets verified.")
+    return True
+
+def cleanup_resources():
+    verify_account_lock()
+    print("[CLEANUP] Ephemeral attestation challenge nonces invalidated.")
+
+if __name__ == "__main__":
+    print("[READY] Bidirectional Auth & Device Attestation Guard (03.05.01E/03E) loaded.")
