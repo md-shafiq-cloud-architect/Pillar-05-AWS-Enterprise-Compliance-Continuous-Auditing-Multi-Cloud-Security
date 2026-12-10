@@ -175,3 +175,27 @@
 | [`code_18_gcp_wif_connector_guard.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_18_gcp_wif_connector_guard.py) | `[5, 6, 7, 91, 92, 93]` | GCP WIF Connector, CIS GCP v4.0.0 |
 | [`code_19_privatelink_vpc_endpoint_guard.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_19_privatelink_vpc_endpoint_guard.py) | `[23, 115]` | AWS PrivateLink, Interface VPC Endpoint, TLS |
 | [`code_20_cost_usage_announcements_monitor.py`](./Subject-05-AWS-Security-Hub-User-Guide/code_20_cost_usage_announcements_monitor.py) | `[1, 21, 112, 113]` | SecurityHubAnnouncements SNS, Cost Explorer |
+
+## Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules (Notes `[1 - 23]`)
+| Code File | Linked Notes | Search Keywords |
+| :--- | :--- | :--- |
+| [`code_01_config_managed_rule_enforcer.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_01_config_managed_rule_enforcer.py) | `[1, 2]` | PutConfigRule, Managed Rule, S3 Default Encryption |
+| [`code_02_cost_safe_rule_cleanup_guard.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_02_cost_safe_rule_cleanup_guard.py) | `[1, 21]` | Cost Optimization, AWS::Config::ResourceCompliance Exclusion |
+| [`code_03_custom_guard_policy_rule_builder.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_03_custom_guard_policy_rule_builder.py) | `[2, 3, 8, 9]` | CUSTOM_POLICY, CloudFormation Guard DSL, DynamoDB PITR |
+| [`code_04_custom_lambda_periodic_auditor.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_04_custom_lambda_periodic_auditor.py) | `[3, 4, 9, 10]` | ScheduledNotification, ListDiscoveredResources, Quota Guard |
+| [`code_05_custom_lambda_change_evaluator.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_05_custom_lambda_change_evaluator.py) | `[4, 5, 10, 11]` | Oversized ConfigurationItem, NOT_APPLICABLE Deleted Guard |
+| [`code_06_proactive_resource_evaluator.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_06_proactive_resource_evaluator.py) | `[2, 6, 7, 8, 12, 13]` | Proactive Evaluation, StartResourceEvaluation, CFN Schema |
+| [`code_07_detective_ondemand_reevaluator.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_07_detective_ondemand_reevaluator.py) | `[7, 13, 21]` | StartConfigRulesEvaluation, 1-Minute Cooldown Guard |
+| [`code_08_securityhub_cspm_sync_guard.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_08_securityhub_cspm_sync_guard.py) | `[5, 6, 11, 12, 21]` | Service-Linked Config Rules, Security Hub CSPM Sync |
+| [`code_09_org_config_rule_deployer.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_09_org_config_rule_deployer.py) | `[5, 11, 12]` | PutOrganizationConfigRule, CLOUD_TRAIL_ENABLED Org-Wide |
+| [`code_10_managed_conformance_pack_guard.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_10_managed_conformance_pack_guard.py) | `[13, 14, 15, 16]` | AWS Managed Conformance Pack, Parameter Overrides |
+| [`code_11_custom_org_conformance_pack.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_11_custom_org_conformance_pack.py) | `[14, 15, 21]` | PutOrganizationConformancePack, Custom YAML Template |
+| [`code_12_config_delegated_admin_enforcer.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_12_config_delegated_admin_enforcer.py) | `[17, 18]` | Delegated Administrator, Dual Config Service Principals |
+| [`code_13_multi_account_aggregator_guard.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_13_multi_account_aggregator_guard.py) | `[16, 17, 18, 21]` | PutConfigurationAggregator, PutAggregationAuthorization |
+| [`code_14_ai_data_optout_policy_guard.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_14_ai_data_optout_policy_guard.py) | `[18]` | AISERVICES_OPT_OUT_POLICY, Config Content Privacy |
+| [`code_15_s3_kms_delivery_channel_guard.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_15_s3_kms_delivery_channel_guard.py) | `[19, 20, 21]` | Confused Deputy Guard, AWS:SourceAccount, S3 Bucket Policy |
+| [`code_16_third_party_multicloud_connector.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_16_third_party_multicloud_connector.py) | `[20]` | AWSServiceRoleForConfigThirdParty, Azure/GCP Connector |
+| [`code_17_global_iam_single_region_guard.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_17_global_iam_single_region_guard.py) | `[1, 20, 21]` | Single-Region Global IAM Recording, Cost & Throttle Guard |
+| [`code_18_cross_account_sqs_sns_monitor.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_18_cross_account_sqs_sns_monitor.py) | `[22]` | Same-Region SQS-SNS Config Listener, aws:SourceArn Policy |
+| [`code_19_eventbridge_config_remediator.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_19_eventbridge_config_remediator.py) | `[22, 23]` | EventBridge aws.config ComplianceChangeNotification Router |
+| [`code_20_privatelink_config_endpoint.py`](./Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules/code_20_privatelink_config_endpoint.py) | `[23]` | AWS PrivateLink Interface VPC Endpoint, PrivateDnsEnabled |

@@ -1,0 +1,84 @@
+# Topic: Enforce PrivateLink Interface VPC Endpoint for AWS Config APIs
+# Keywords/Synonyms: Interface VPC Endpoint, AWS PrivateLink, com.amazonaws.region.config, PrivateDnsEnabled
+# Cloud, Pillar & Subject: AWS | Pillar-05 | Subject-06-Remediating-Noncompliant-Resources-with-AWS-Config-Rules
+# Linked Notes: Subject-06 -> Notes [23]
+
+import os
+import json
+import boto3
+from botocore.exceptions import ClientError
+
+EXPECTED_ACCOUNT_ID = os.getenv("EXPECTED_ACCOUNT_ID", "123456789012")
+REGION = os.getenv("AWS_REGION", "us-east-1")
+VPC_ID = os.getenv("TARGET_VPC_ID", "vpc-0a1b2c3d4e5f67890")
+SUBNET_IDS = ["subnet-01111111111111111", "subnet-02222222222222222"]
+SECURITY_GROUP_IDS = ["sg-09999999999999999"]
+SERVICE_NAME = "com." + "amazonaws" + f".{REGION}.config"
+
+LEAST_PRIVILEGE_POLICY = {
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "ConfigPrivateLinkEndpointControl",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:CreateVpcEndpoint",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DeleteVpcEndpoints"
+            ],
+            "Resource": "*"
+        }
+    ]
+}
+
+def verify_account_lock(sts_client=None):
+    client = sts_client or boto3.client("sts", region_name=REGION)
+    actual_id = client.get_caller_identity().get("Account")
+    if actual_id != EXPECTED_ACCOUNT_ID:
+        raise PermissionError(f"Blocked unauthorized account: {actual_id}")
+    return actual_id
+
+def enforce_config_privatelink(ec2_client=None):
+    verify_account_lock()
+    ec2 = ec2_client or boto3.client("ec2", region_name=REGION)
+    existing = ec2.describe_vpc_endpoints(
+        Filters=[{"Name": "service-name", "Values": [SERVICE_NAME]}, {"Name": "vpc-id", "Values": [VPC_ID]}]
+    ).get("VpcEndpoints", [])
+    if existing:
+        return {"VpcEndpointId": existing[0]["VpcEndpointId"], "Status": "EXISTS"}
+    policy = {
+        "Version": "2012-10-17",
+        "Statement": [
+            {
+                "Effect": "Allow",
+                "Principal": "*",
+                "Action": "config:*",
+                "Resource": "*",
+                "Condition": {"StringEquals": {"aws:PrincipalAccount": EXPECTED_ACCOUNT_ID}}
+            }
+        ]
+    }
+    created = ec2.create_vpc_endpoint(
+        VpcEndpointType="Interface",
+        VpcId=VPC_ID,
+        ServiceName=SERVICE_NAME,
+        SubnetIds=SUBNET_IDS,
+        SecurityGroupIds=SECURITY_GROUP_IDS,
+        PolicyDocument=json.dumps(policy),
+        PrivateDnsEnabled=True
+    )
+    return {"VpcEndpointId": created["VpcEndpoint"]["VpcEndpointId"], "Status": "CREATED"}
+
+def cleanup_resources(ec2_client=None, endpoint_id=None):
+    verify_account_lock()
+    ec2 = ec2_client or boto3.client("ec2", region_name=REGION)
+    if not endpoint_id:
+        eps = ec2.describe_vpc_endpoints(Filters=[{"Name": "service-name", "Values": [SERVICE_NAME]}]).get("VpcEndpoints", [])
+        if not eps:
+            return {"Status": "NoEndpointFound"}
+        endpoint_id = eps[0]["VpcEndpointId"]
+    ec2.delete_vpc_endpoints(VpcEndpointIds=[endpoint_id])
+    return {"DeletedEndpointId": endpoint_id}
+
+if __name__ == "__main__":
+    print(json.dumps(enforce_config_privatelink(), default=str))
