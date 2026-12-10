@@ -126,9 +126,25 @@
 
 ---
 
-## Part II: Production Control & Kill-Switch Manual (`code_01` to `code_20`)
+## Part II: Production Control, Mutation & Kill-Switch Manual (`code_01` to `code_20`)
 
-* `code_01` - `code_05`: `enforce_managed_s3_rule()`, `cost_safe_delete_rule()`, `deploy_guard_policy_rule()`, `evaluate_periodic_resource_quota()`, `evaluate_config_change()` — rollback via `cleanup_resources()`.
-* `code_06` - `code_10`: `evaluate_resource_proactively()`, `trigger_ondemand_reevaluation()`, `audit_slcr_and_securityhub_sync()`, `deploy_org_config_rule()`, `deploy_managed_conformance_pack()` — rollback via `cleanup_resources()`.
-* `code_11` - `code_15`: `deploy_org_conformance_pack()`, `enforce_config_delegated_admin()`, `enforce_config_aggregator()`, `enforce_ai_data_optout()`, `enforce_confused_deputy_bucket_policy()` — rollback via `cleanup_resources()`.
-* `code_16` - `code_20`: `enforce_third_party_config_connector()`, `enforce_single_region_global_iam()`, `deploy_sqs_config_listener()`, `deploy_config_eventbridge_router()`, `enforce_config_privatelink()` — rollback via `cleanup_resources()`.
+* **`code_01_config_managed_rule_enforcer.py`**: Run `enforce_managed_s3_rule()` to deploy `S3_BUCKET_SERVER_SIDE_ENCRYPTION_ENABLED` with explicit SDK parameters, or `cleanup_resources()` to delete the rule.
+* **`code_02_cost_safe_rule_cleanup_guard.py`**: Run `cost_safe_delete_rule(target_rule_name=...)` to exclude `AWS::Config::ResourceCompliance` before deleting a rule, or `cleanup_resources()` to restore all-supported recording.
+* **`code_03_custom_guard_policy_rule_builder.py`**: Run `deploy_guard_policy_rule()` to activate the `CUSTOM_POLICY` DynamoDB PITR Guard rule, or `cleanup_resources()` to delete it.
+* **`code_04_custom_lambda_periodic_auditor.py`**: Invoke `evaluate_periodic_resource_quota(event)` on `ScheduledNotification` to audit S3 bucket quotas, or `cleanup_resources()` to clear local buffers.
+* **`code_05_custom_lambda_change_evaluator.py`**: Invoke `evaluate_config_change(event)` to evaluate EC2 instance types (handling oversized items and returning `NOT_APPLICABLE` for deleted resources), or `cleanup_resources()` to clear cache.
+* **`code_06_proactive_resource_evaluator.py`**: Run `evaluate_resource_proactively(...)` to validate CFN schemas pre-deployment via `StartResourceEvaluation`, or `cleanup_resources()` to clear history.
+* **`code_07_detective_ondemand_reevaluator.py`**: Run `trigger_ondemand_reevaluation(rule_names=...)` for immediate detective checks (respecting the 1-minute cooldown), or `cleanup_resources()` to clear queues.
+* **`code_08_securityhub_cspm_sync_guard.py`**: Run `audit_slcr_and_securityhub_sync()` to inspect read-only Service-Linked Config Rules and Security Hub sync, or `cleanup_resources()` to clear snapshots.
+* **`code_09_org_config_rule_deployer.py`**: Run `deploy_org_config_rule()` from the Management/Delegated Admin account to enforce `CLOUD_TRAIL_ENABLED` org-wide, or `cleanup_resources()` to delete it.
+* **`code_10_managed_conformance_pack_guard.py`**: Run `deploy_managed_conformance_pack()` to deploy the S3 Operational Best Practices pack in a single account/region, or `cleanup_resources()` to remove it.
+* **`code_11_custom_org_conformance_pack.py`**: Run `deploy_org_conformance_pack()` to enforce custom YAML IAM baselines across AWS Organizations, or `cleanup_resources()` to delete the org pack.
+* **`code_12_config_delegated_admin_enforcer.py`**: Run `enforce_config_delegated_admin()` on the Management Account to register both Config service principals, or `cleanup_resources()` to deregister.
+* **`code_13_multi_account_aggregator_guard.py`**: Run `enforce_config_aggregator()` to authorize and aggregate multi-account/multi-region Config data, or `cleanup_resources()` to remove aggregator and authorization.
+* **`code_14_ai_data_optout_policy_guard.py`**: Set `TARGET_ROOT_ID`; run `enforce_ai_data_optout()` to attach `AISERVICES_OPT_OUT_POLICY`, or `cleanup_resources(policy_id=...)` to detach and delete.
+* **`code_15_s3_kms_delivery_channel_guard.py`**: Set `CONFIG_DELIVERY_BUCKET`; run `enforce_confused_deputy_bucket_policy()` to lock `AWS:SourceAccount`, or `cleanup_resources()` to remove the bucket policy.
+* **`code_16_third_party_multicloud_connector.py`**: Run `enforce_third_party_config_connector()` to verify `AWSServiceRoleForConfigThirdParty` and deploy the Azure/GCP connector, or `cleanup_resources()` to delete the connector.
+* **`code_17_global_iam_single_region_guard.py`**: Set `HOME_REGION` and `AWS_REGION`; run `enforce_single_region_global_iam()` to disable duplicate global IAM recording outside Home Region, or `cleanup_resources()` to restore.
+* **`code_18_cross_account_sqs_sns_monitor.py`**: Set `CONFIG_SNS_ARN`; run `deploy_sqs_config_listener()` to bind a same-region SQS queue with `aws:SourceArn` policy, or `cleanup_resources(...)` to unsubscribe and delete.
+* **`code_19_eventbridge_config_remediator.py`**: Set `REMEDIATION_SNS_ARN`; run `deploy_config_eventbridge_router()` to route `NON_COMPLIANT` events, or `cleanup_resources()` to remove targets and delete the rule.
+* **`code_20_privatelink_config_endpoint.py`**: Set `TARGET_VPC_ID`, `SUBNET_IDS`, and `SECURITY_GROUP_IDS`; run `enforce_config_privatelink()` to deploy the Interface VPC Endpoint, or `cleanup_resources()` to delete it.
