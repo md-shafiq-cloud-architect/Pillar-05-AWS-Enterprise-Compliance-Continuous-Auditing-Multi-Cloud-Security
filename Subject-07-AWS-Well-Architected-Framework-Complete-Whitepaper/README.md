@@ -106,5 +106,84 @@
 - **Async Interview Q&A:** Q1: Why snapshot before deleting idle EBS volumes? A: Ensures safe data recovery if an unattached volume is later needed. Q2: How does this help Sustainability? A: Eliminates powered idle storage hardware.
 
 ## Part II: Production Control & Kill-Switch Manual
-- **Execution Guardrail:** All 20 scripts enforce `EXPECTED_ACCOUNT_ID` via `verify_account_lock()` and embed least-privilege IAM policy JSON (`LEAST_PRIVILEGE_POLICY`).
-- **Safe Teardown:** Every script exposes `cleanup_resources(...)` for idempotent rollback and cleanup.
+
+### `code_01_well_architected_lens_governance.py` — Well-Architected Custom Lens & HRI Audit
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_01_well_architected_lens_governance.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
+### `code_02_org_multi_account_guardrails.py` — Multi-Account OU Preventive SCP Guardrail
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_02_org_multi_account_guardrails.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
+### `code_03_root_user_zero_key_enforcer.py` — Root Account Access Key & MFA Enforcement
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_03_root_user_zero_key_enforcer.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
+### `code_04_data_perimeter_org_guard.py` — S3 Identity & Resource Data Perimeter Guard
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_04_data_perimeter_org_guard.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
+### `code_05_central_observability_telemetry_guard.py` — Central Observability Sink & Log Retention Guard
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_05_central_observability_telemetry_guard.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
+### `code_06_mandatory_tagging_inventory_guard.py` — Mandatory Tag Attribution & Shadow IT Audit
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_06_mandatory_tagging_inventory_guard.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
+### `code_07_immutable_backup_vault_lock.py` — Ransomware-Resistant Backup Vault Lock (WORM)
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_07_immutable_backup_vault_lock.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
+### `code_08_proactive_compliance_config_guard.py` — Proactive AWS Config Public S3 Rule Guard
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_08_proactive_compliance_config_guard.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
+### `code_09_tamperproof_cloudtrail_integrity_guard.py` — Multi-Region CloudTrail & Log File Integrity
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_09_tamperproof_cloudtrail_integrity_guard.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
+### `code_10_guardduty_securityhub_threat_guard.py` — GuardDuty & Security Hub CSPM Activation
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_10_guardduty_securityhub_threat_guard.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
+### `code_11_kms_cmk_auto_rotation_guard.py` — KMS CMK Provisioning & Annual Auto-Rotation
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_11_kms_cmk_auto_rotation_guard.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
+### `code_12_vpc_flow_logs_network_guard.py` — VPC Flow Logs Network Traffic Visibility Guard
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_12_vpc_flow_logs_network_guard.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
+### `code_13_budgets_cost_anomaly_guard.py` — Dynamic Monthly Cloud Budget Guardrail
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_13_budgets_cost_anomaly_guard.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
+### `code_14_cicd_codeconnections_release_gate.py` — CI/CD CodeConnections Git Source Governance
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_14_cicd_codeconnections_release_gate.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
+### `code_15_iam_access_analyzer_least_priv_guard.py` — IAM Access Analyzer External Access Guard
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_15_iam_access_analyzer_least_priv_guard.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
+### `code_16_secrets_manager_rotation_guard.py` — Secrets Manager 90-Day Rotation Audit Guard
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_16_secrets_manager_rotation_guard.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
+### `code_17_ec2_imdsv2_compute_hardening.py` — EC2 IMDSv2 Session-Token Hardening Guard
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_17_ec2_imdsv2_compute_hardening.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
+### `code_18_s3_tls_in_transit_encryption_guard.py` — S3 SecureTransport TLS In-Transit Guard
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_18_s3_tls_in_transit_encryption_guard.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
+### `code_19_chaos_fis_stop_condition_guard.py` — Chaos Engineering FIS Stop-Condition Guard
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_19_chaos_fis_stop_condition_guard.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
+### `code_20_sustainability_graviton_idle_ebs_guard.py` — Sustainability & FinOps Unattached EBS Audit
+- **Activation & Env Lock:** Set `EXPECTED_ACCOUNT_ID` (12-digit AWS Account ID) and verify `verify_account_lock()` passes before running.
+- **Emergency Kill-Switch & Teardown:** Invoke `cleanup_resources(...)` inside `code_20_sustainability_graviton_idle_ebs_guard.py` to safely detach policies, stop trails/detectors, or snapshot-and-delete test resources.
+
