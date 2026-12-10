@@ -122,3 +122,27 @@
 * **Threat Blocked & Architecture:** Subscribes SecOps email alerts to the official AWS `SecurityHubAnnouncements` SNS topic (`876386246756`) and tracks monthly Security Hub spend via Cost Explorer (`GetCostAndUsage`).
 * **Trade-offs:** Email SNS subscriptions require manual confirmation click before notifications flow.
 * **Async Q&A:** *Q: Why monitor `SecurityHubAnnouncements`?* **A:** Alerts SecOps immediately when AWS releases or retires controls. *Q: How does `cleanup_resources` handle pending subs?* **A:** Only unsubscribes confirmed `arn:aws:sns:` ARNs.
+
+---
+
+## Part II: Production Control, Mutation & Kill-Switch Manual (`code_01` to `code_20`)
+
+* **`code_01_securityhub_unified_enable_guard.py`**: Set `EXPECTED_ACCOUNT_ID` and `AWS_REGION`; run `enforce_securityhub_unified()` to activate Security Hub V2 or `cleanup_resources()` to disable V2 safely.
+* **`code_02_org_delegated_admin_enforcer.py`**: Set `EXPECTED_ACCOUNT_ID` (management account) and `DELEGATED_ADMIN_ID`; run `enforce_delegated_admin()` to register or `cleanup_resources()` to revoke delegated admin access.
+* **`code_03_declarative_policy_guard.py`**: Set `TARGET_ROOT_ID` (`r-xxxx`) and `DECLARATIVE_POLICY_NAME`; run `deploy_declarative_policy()` to attach `SECURITYHUB_CSPM_POLICY` or `cleanup_resources(policy_id=...)` to detach and delete.
+* **`code_04_cross_region_aggregator_v2.py`**: Configure `HOME_REGION` and `LINKED_REGIONS`; run `enforce_cross_region_aggregator()` to sync findings or `cleanup_resources()` to remove the aggregator.
+* **`code_05_standards_baseline_enforcer.py`**: Run `enforce_standards_and_consolidation()` to activate FSBP v1.0.0 and CIS v5.0.0 under `SECURITY_CONTROL` mode, or `cleanup_resources()` to disable enabled standards.
+* **`code_06_control_parameter_customizer.py`**: Run `apply_custom_control_parameters()` to enforce stricter `ACM.1`, `CloudWatch.16`, and `IAM.7` thresholds, or `cleanup_resources()` to revert all parameters to `DEFAULT`.
+* **`code_07_noise_reduction_control_disabler.py`**: Set `HOME_REGION` and non-home `AWS_REGION`; run `disable_redundant_global_controls()` to disable duplicate global checks or `cleanup_resources()` to re-enable them.
+* **`code_08_exposure_findings_v2_triage.py`**: Run `triage_critical_exposures()` to move up to 100 CRITICAL `New` OCSF findings to `In Progress` (`StatusId=2`), or `cleanup_resources(metadata_uids=...)` to revert to `New` (`StatusId=1`).
+* **`code_09_unused_access_policy_recommender.py`**: Run `generate_scoped_down_policies(max_items=5)` to generate least-privilege IAM policies from 90-day unused permissions, or `cleanup_resources()` to purge local recommendation cache.
+* **`code_10_ai_inventory_shadow_ai_guard.py`**: Run `audit_ai_inventory()` to detect `SelfHosted::AI::*` shadow assets via `GetResourcesV2`, or `cleanup_resources()` to clear local audit state.* **`code_11_network_scanning_v2_enforcer.py`**: Run `enforce_network_scanning()` to activate external `NETWORK_SCANNING` and audit `SecurityHubNetworkScanExclusion` tags, or `cleanup_resources()` to disable scanning.
+* **`code_12_automation_rules_v2_engine.py`**: Run `deploy_automation_rule_v2()` to suppress `INFORMATIONAL` noise at `RuleOrder=10`, or `cleanup_resources(rule_arn=...)` to delete the automation rule.
+* **`code_13_custom_insight_threat_tracker.py`**: Run `create_s3_exposure_insight()` to group active CRITICAL S3 findings by `ResourceId`, or `cleanup_resources(insight_arn=...)` to delete the insight.
+* **`code_14_eventbridge_auto_remediation_router.py`**: Set `TARGET_SNS_ARN`; run `deploy_eventbridge_router()` to route CRITICAL/HIGH `Findings Imported V2` events or `cleanup_resources()` to remove targets and delete the rule.
+* **`code_15_s3_kms_findings_exporter.py`**: Set `EXPORT_BUCKET` and `KMS_KEY_ARN`; run `export_ocsf_findings_to_s3()` to archive encrypted OCSF JSON findings or `cleanup_resources()` to delete the object and bucket.
+* **`code_16_jira_servicenow_ticketing_v2.py`**: Set `TICKETING_CONNECTOR_ID`; run `create_and_verify_ticket_v2(dry_run=True)` for safe validation (switch to `dry_run=False` for live tickets) or `cleanup_resources()` to clear session state.
+* **`code_17_azure_oidc_connector_guard.py`**: Set `AZURE_TENANT_ID` and `AZURE_CLIENT_ID`; run `enforce_azure_oidc_connector()` to enable passwordless Azure OIDC ingestion and CIS Azure v4.0.0, or `cleanup_resources()` to remove the connector.
+* **`code_18_gcp_wif_connector_guard.py`**: Set `GCP_ORG_ID`; run `enforce_gcp_wif_connector()` to connect GCP via keyless Workload Identity Federation and CIS GCP v4.0.0, or `cleanup_resources()` to remove the connector.
+* **`code_19_privatelink_vpc_endpoint_guard.py`**: Set `TARGET_VPC_ID`, `SUBNET_IDS`, and `SECURITY_GROUP_IDS`; run `enforce_securityhub_privatelink()` to deploy the Interface VPC Endpoint or `cleanup_resources()` to delete it.
+* **`code_20_cost_usage_announcements_monitor.py`**: Set `SECOPS_ALERT_EMAIL`; run `subscribe_announcements_and_check_usage()` to subscribe to `SecurityHubAnnouncements` SNS and audit monthly spend, or `cleanup_resources(subscription_arn=...)` to unsubscribe.
